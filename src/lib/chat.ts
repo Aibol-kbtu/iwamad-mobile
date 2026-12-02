@@ -21,7 +21,6 @@ export type ChatMessage = {
 const MY_NAME = 'Aibol';
 export const AUTHOR = `${MY_NAME} (${Platform.OS})`;
 
-// A new random id every time the app starts: it tells this app's messages from others'.
 export const DEVICE_ID = 'd-' + Math.random().toString(36).slice(2, 10);
 
 export function sendMessage(eventId: number, text: string) {

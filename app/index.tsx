@@ -1,7 +1,7 @@
 import { StatusBar } from 'expo-status-bar';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useState } from 'react';
-import { Link } from 'expo-router';
+import { Link, router } from 'expo-router';
 
 
 export default function HomeScreen() {
@@ -13,7 +13,10 @@ export default function HomeScreen() {
         <Pressable style={styles.button}>
           <Text style={styles.word}>Events</Text>
         </Pressable>
-      </Link>
+        </Link>
+        <Pressable style={styles.button} onPress={() => router.push('/account')}>
+          <Text style={styles.word}>Account</Text>
+        </Pressable>
       <Text style={styles.title}>Oralbekuly Aibol</Text>
       <Text style={styles.badword}>Likes: {likes}</Text>
       <Pressable style={styles.button} onPress={() => setLikes(likes + 1)}><Text style={styles.word}>Like</Text></Pressable>
