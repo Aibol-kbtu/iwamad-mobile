@@ -3,6 +3,8 @@ import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useChat } from '../hooks/useChat';
 import { sendMessage } from '../lib/chat';
 import { askNotificationPermission } from '../lib/notifications';
+import { router } from 'expo-router';
+import { useAuth } from '../context/AuthContext';
 
 type Props = {
   eventId: number;
@@ -10,14 +12,15 @@ type Props = {
 };
 
 export default function ChatPanel({ eventId, eventTitle }: Props) {
+  const { user } = useAuth();
   const { messages, status } = useChat(eventId, eventTitle);
   const [text, setText] = useState('');
 
   const canSend = text.trim().length > 0;
-  
+
   useEffect(() => {
-      askNotificationPermission();
-    }, []);
+    askNotificationPermission();
+  }, []);
 
   function handleSend() {
     if (!canSend) return;
@@ -31,23 +34,35 @@ export default function ChatPanel({ eventId, eventTitle }: Props) {
     <View style={styles.container}>
       <Text style={styles.heading}>Live chat</Text>
 
-      <TextInput
-        style={styles.input}
-        placeholder="Write a message"
-        maxLength={200}
-        value={text}
-        onChangeText={setText}
-      />
+      {user ? (
+        <>
+          <TextInput
+            style={styles.input}
+            placeholder="Write a message"
+            maxLength={200}
+            value={text}
+            onChangeText={setText}
+          />
 
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Send"
-        style={[styles.button, !canSend && styles.buttonDisabled]}
-        onPress={handleSend}
-        disabled={!canSend}
-      >
-        <Text style={styles.buttonText}>Send</Text>
-      </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Send"
+            style={[styles.button, !canSend && styles.buttonDisabled]}
+            onPress={handleSend}
+            disabled={!canSend}
+          >
+            <Text style={styles.buttonText}>Send</Text>
+          </Pressable>
+        </>
+      ) : (
+        <Pressable
+          accessibilityRole="button"
+          style={styles.button}
+          onPress={() => router.push('/login')}
+        >
+          <Text style={styles.buttonText}>Sign in to chat</Text>
+        </Pressable>
+      )}
 
       {status === 'connecting' && <Text>Connecting</Text>}
       {status === 'error' && <Text>Chat unavailable</Text>}
