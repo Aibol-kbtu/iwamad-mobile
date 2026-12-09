@@ -5,6 +5,8 @@ import { useState } from 'react';
 import { useEvents } from '../../src/hooks/useEvents';
 import { useSavedIds } from '../../src/hooks/useSavedIds';
 
+const broken: number = 'text';
+
 export default function EventsScreen() {
     const {data,isPending,isError,error,refetch,isRefetching} = useEvents();
     const router = useRouter();
