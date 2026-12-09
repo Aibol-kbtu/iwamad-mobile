@@ -1,15 +1,15 @@
 import {FlatList,Text,TextInput,View,ActivityIndicator,Pressable,} from 'react-native';
-import EventRow from '../../src/components/EventRow';
-import { useRouter } from 'expo-router';
+import { EventRow } from '../../src/components/EventRow';
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { useEvents } from '../../src/hooks/useEvents';
 import { useSavedIds } from '../../src/hooks/useSavedIds';
 
-const broken: number = 'text';
-
+function openEvent(id: number) {
+  router.push(`/events/${id}`);
+}
 export default function EventsScreen() {
     const {data,isPending,isError,error,refetch,isRefetching} = useEvents();
-    const router = useRouter();
     const [query, setQuery] = useState('');
     const { savedIds, toggleSaved } = useSavedIds();
 
@@ -62,12 +62,12 @@ export default function EventsScreen() {
                     </Text>
                 }
                 renderItem={({ item }) => (
-                    <EventRow
-                        event={item}
-                        onPress={() => router.push(`/events/${item.id}`)}
-                        onToggleSaved={() => toggleSaved(item.id)}
-                        Saved={savedIds.includes(item.id)}
-                    />
+                  <EventRow
+                    event={item}
+                    saved={savedIds.includes(item.id)}
+                    onOpen={openEvent}
+                    onToggleSaved={toggleSaved}
+                  />
                 )}
                 keyExtractor={item => item.id.toString()}
             />
